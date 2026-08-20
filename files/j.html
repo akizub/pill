@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fetch JSON Example</title>
+  <style>
+    body { font-family: sans-serif; margin: 40px; }
+    .profile-card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; max-width: 300px; }
+    .error { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>User Profile Dashboard</h1>
+  
+  <!-- Container where the JSON data will be shown -->
+  <div id="user-container">
+    <p id="loading-state">Loading user data...</p>
+  </div>
+
+  <script>
+    // 1. Define the target JSON URL (Using a free public mock API)
+    const url = "http://100.115.92.198/pill";
+
+    async function loadUserData() {
+      const container = document.getElementById('user-container');
+
+      try {
+        // 2. Fetch the data from the network
+        const response = await fetch(url);
+        
+        // Check if the response status is successful (status code 200-299)
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        // 3. Parse the response body as JSON
+        const userData = await response.json();
+
+        // 4. Extract values and display them in HTML
+        container.innerHTML = `
+          <div class="profile-card">
+            <h2>${userData.a}</h2>
+            <p><strong>Username:</strong> ${userData}</p>
+          </div>
+        `;
+
+      } catch (error) {
+        // Handle network drops or broken JSON structures safely
+        console.error("Fetch failed:", error);
+        container.innerHTML = `<p class="error">Failed to load data: ${error.message}</p>`;
+      }
+    }
+
+    // Run the subprogram immediately when the page loads
+    loadUserData();
+  </script>
+
+</body>
+</html>

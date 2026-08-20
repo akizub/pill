@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* 1. Remove default browser spacing */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+        }
+
+        /* 2. Make the text container fill the screen width */
+        .full-width-text {
+            width: 100vw; 
+            text-align: center;
+            white-space: nowrap; /* Keeps text on a single line */
+            
+            /* 3. Scale text size relative to screen width */
+            font-size: 12vw; /* Adjust this number based on your word length */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="full-width-text">HELLO WORLD</div>
+
+</body>
+</html>
