@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        /* 1. Remove default browser spacing */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+        }
+
+        /* 2. Make the text container fill the screen width */
+        .full-width-text {
+            width: 100vw; 
+            text-align: center;
+            white-space: nowrap; /* Keeps text on a single line */
+            
+            /* 3. Scale text size relative to screen width */
+            font-size: 12vw; /* Adjust this number based on your word length */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="full-width-text" id="a">0</div>
+
+<script>
+const container = document.getElementById('a');
+container.innerHTML = "<strong>abc xyz 1 2 3 4 5 6 7 8 9 0</strong>"// keeps original length of Hello World
+
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+async function bg(container){
+container.style.backgroundColor = "lightblue"; 
+container.style.backgroundColor = "lightblue"; 
+container.style.backgroundColor = "lightblue"; 
+container.style.backgroundColor = "lightblue"; await sleep(2000);
+container.style.backgroundColor = "red"; await sleep(2000);
+container.style.backgroundColor = "lightred"; await sleep(2000);
+container.style.backgroundColor = "yellow"; await sleep(2000);
+container.style.backgroundColor = "blue"; 
+}
+
+bg(container)
+document.write("11:11")
+</script>
+</body>
+</html>

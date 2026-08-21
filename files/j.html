@@ -35,13 +35,13 @@
         }
 
         // 3. Parse the response body as JSON
-        const userData = await response.json();
+        const pillTime = await response.json();
 
         // 4. Extract values and display them in HTML
         container.innerHTML = `
           <div class="profile-card">
-            <h2>${userData.a}</h2>
-            <p><strong>Username:</strong> ${userData}</p>
+            <h2>${pillTime.diffInHours}</h2>
+            <p><strong>pillTime:</strong> ${pillTime.color}</p>
           </div>
         `;
 

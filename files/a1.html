@@ -23,26 +23,46 @@
 </head>
 <body>
 
-    <div class="full-width-text" id="a">HELLO WORLD</div>
-00:00
+    <div class="full-width-text" id="screenWide"><strong>0</strong></div>
+
 <script>
-const container = document.getElementById('a');
-container.innerHTML = "<strong>abc xyz 1 2 3 4 5 6 7 8 9 0</strong>"// keeps original length of Hello World
 
-const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
-async function bg(container){
-container.style.backgroundColor = "lightblue"; 
-container.style.backgroundColor = "lightblue"; 
-container.style.backgroundColor = "lightblue"; 
-container.style.backgroundColor = "lightblue"; await sleep(2000);
-container.style.backgroundColor = "red"; await sleep(2000);
-container.style.backgroundColor = "lightred"; await sleep(2000);
-container.style.backgroundColor = "yellow"; await sleep(2000);
-container.style.backgroundColor = "blue"; 
-}
+    // 1. Define the target JSON URL
+    const url = "/pill";//"http://100.115.92.198/pill";
 
-bg(container)
-document.write("11:11")
-</script>
+    async function loadUserData() {
+      const container = document.getElementById('screenWide');
+
+      try {
+        // 2. Fetch the data from the network
+        const response = await fetch(url);
+        
+        // Check if the response status is successful (status code 200-299)
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        // 3. Parse the response body as JSON
+        const pillTime = await response.json();
+
+        // 4. Extract values and display them in HTML
+  
+        container.innerHTML = `
+            <strong>${pillTime.diffInHours}</strong>
+        `;
+        container.style.backgroundColor=pillTime.color;
+
+      } catch (error) {
+        // Handle network drops or broken JSON structures safely
+        console.error("Fetch failed:", error);
+        container.innerHTML = `<p class="error">Failed to load data: ${error.message}</p>`;
+      }
+    }
+
+    // Run the subprogram immediately when the page loads
+    loadUserData();
+  </script>
+
+
 </body>
 </html>

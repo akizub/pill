@@ -9,7 +9,9 @@ const port = 80;
 count = 0
 const atstart=new Date().toLocaleString()
 const os = require('os');
-
+var previousTime=new Date();
+previousTime.setHours(previousTime.getHours()<21?9:21);
+previousTime.setMinutes(0);
 
 // Create the server instance and define the response logic
 const server = createServer((req, res) => {
@@ -41,8 +43,22 @@ try {
     else if (req.method === 'GET' && req.url === '/pill') {
         res.statusCode = 200;
         res.setHeader('Content-Type', 'application/json');
+        const nowTime=new Date();
+        const diffInHours = nowTime.getHours() - previousTime.getHours();
 
-        res.end('{"a":"AAA"}');
+	var color='yellow';
+        if (diffInHours<12){
+          // early 
+	} else if (diffInHours<16) {
+          // in time
+	  setPreviousTime();
+          color='green';
+        } else {
+          // late
+	  setPreviousTime()
+          color='red';
+        }
+        res.end(`{"diffInHours":"${diffInHours}",\n"previousTime":"${previousTime}",\n"nowTime":"${nowTime}",\n"color":"${color}"}\n`);
     } 
     else if (req.method === 'GET' && req.url === '/mem') {
         res.statusCode = 200;
@@ -118,6 +134,11 @@ answer+='\n\n';
 return answer;
 }
 
+function setPreviousTime(){
+          previousTime=new Date();
+	  previousTime.setHours(previousTime.getHours()<21?9:21);
+	  previousTime.setMinutes(0);
+}
 
 // Start listening for connections
 server.listen(port, hostname, () => {
